@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#eceff2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12181f" media="(prefers-color-scheme: dark)">
@@ -30,7 +30,7 @@
   --paper:#12181f; --cell:#1a222c; --ink:#e6ebf0; --muted:#8c98a5; --line:#3a4653;
   --seal:#ef6a5e; --peer:#232e3a; --same:#57302d; --pick:#7a3a35; --user:#86b8ea;}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-tap-highlight-color:transparent}
 button,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--seal);outline-offset:2px}
@@ -114,7 +114,7 @@ h1 i{display:inline-block;width:12px;height:12px;background:var(--seal);border-r
 .c.r{border-right:2px solid var(--ink)} .c.b{border-bottom:2px solid var(--ink)}
 .c.peer{background:var(--peer)} .c.same{background:var(--same)} .c.sel{background:var(--pick)}
 .c.u{color:var(--user)} .c.err{color:var(--seal);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.n{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-size:.36em;color:var(--muted);font-weight:400;padding:1px}
+.n{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-size:.54em;line-height:1;color:var(--muted);font-weight:500;padding:0}
 .n span{display:flex;align-items:center;justify-content:center}
 .n span.hl{color:var(--seal);font-weight:600}
 </style>
@@ -281,6 +281,10 @@ function showTheme(){$('theme').textContent=curTheme()==='dark'?'淺色背景':'
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(TKEY,t)}catch(e){}showTheme()}
 try{const t=localStorage.getItem(TKEY);if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}
 $('theme').addEventListener('click',()=>setTheme(curTheme()==='dark'?'light':'dark'));showTheme();
+/* 鎖定版面：停用雙指縮放與點兩下放大 */
+for(const g of['gesturestart','gesturechange','gestureend'])document.addEventListener(g,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 build();S=load();if(S){if(!S.hist)S.hist=[];render()}else newGame('easy');
 renderScores();initCloud();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
